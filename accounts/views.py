@@ -20,5 +20,6 @@ def register_view(request):
 
 @login_required
 def dashboard_view(request):
+    """Vista principal del panel de control del usuario."""
     users = User.objects.all()
     return render(request, 'accounts/dashboard.html', {'users': users})
