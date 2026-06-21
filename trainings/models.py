@@ -9,7 +9,7 @@ class Training(models.Model):
     title = models.CharField(max_length=200, verbose_name="Título", help_text="Ej: Capacitación en Seguridad")
     description = models.TextField(verbose_name="Descripción")
     date = models.DateField(verbose_name="Fecha")
-    duration = models.IntegerField(verbose_name="Duración (minutos)")
+    duration = models.IntegerField(verbose_name="Duración (minutos)", help_text="Duración estimada en minutos")
     assigned_user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='trainings', verbose_name="Usuario Asignado")
 
     class Meta:
