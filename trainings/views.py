@@ -27,6 +27,7 @@ class TrainingUpdateView(LoginRequiredMixin, UpdateView):
     success_url = reverse_lazy('training_list')
 
 class TrainingDeleteView(LoginRequiredMixin, DeleteView):
+    """Vista para eliminar un entrenamiento."""
     model = Training
     template_name = 'trainings/training_confirm_delete.html'
     success_url = reverse_lazy('training_list')
