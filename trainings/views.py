@@ -20,6 +20,7 @@ class TrainingCreateView(LoginRequiredMixin, CreateView):
     success_url = reverse_lazy('training_list')
 
 class TrainingUpdateView(LoginRequiredMixin, UpdateView):
+    """Vista para la edición de un entrenamiento existente."""
     model = Training
     template_name = 'trainings/training_form.html'
     fields = ['title', 'description', 'date', 'duration', 'assigned_user']
