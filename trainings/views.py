@@ -13,6 +13,7 @@ class TrainingListView(LoginRequiredMixin, ListView):
     paginate_by = 10
 
 class TrainingCreateView(LoginRequiredMixin, CreateView):
+    """Vista para la creación de un nuevo entrenamiento."""
     model = Training
     template_name = 'trainings/training_form.html'
     fields = ['title', 'description', 'date', 'duration', 'assigned_user']
