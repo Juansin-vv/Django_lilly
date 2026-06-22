@@ -3,6 +3,7 @@ from django.contrib.auth.models import User
 
 class Training(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, null=True)
+    updated_at = models.DateTimeField(auto_now=True, null=True)
     title = models.CharField(max_length=200, verbose_name="Título")
     description = models.TextField(verbose_name="Descripción")
     date = models.DateField(verbose_name="Fecha")
