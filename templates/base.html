@@ -18,6 +18,27 @@
             --glass-border: rgba(255, 255, 255, 0.1);
         }
 
+        body.light-green-theme {
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --bg-color: #f0fdf4;
+            --text-color: #0f172a;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            background-image: none;
+        }
+
+        body.light-green-theme input, 
+        body.light-green-theme textarea, 
+        body.light-green-theme select {
+            color: #0f172a;
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        body.light-green-theme nav a {
+            color: #0f172a;
+        }
+
         body {
             margin: 0;
             font-family: 'Inter', system-ui, sans-serif;
@@ -194,6 +215,7 @@
             <a href="{% url 'dashboard' %}" style="font-size: 1.5rem; font-weight: bold; color: var(--primary);">Tone Trainer</a>
         </div>
         <div class="links">
+            <button onclick="toggleTheme()" class="btn" style="background: var(--accent-green); padding: 0.5rem 1rem; margin-right: 1.5rem; color: white;">Tema Claro/Oscuro</button>
             {% if user.is_authenticated %}
             <a href="{% url 'dashboard' %}">Dashboard</a>
             <a href="{% url 'training_list' %}">Entrenamientos</a>
@@ -214,6 +236,19 @@
     <footer style="text-align: center; margin-top: 20px; padding: 10px;">
         <p>&copy; 2026 DjangoLilly Project</p>
     </footer>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('light-green-theme');
+            const isLight = document.body.classList.contains('light-green-theme');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        }
+        
+        // Cargar tema guardado
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-green-theme');
+        }
+    </script>
 </body>
 
 </html>
