@@ -1,0 +1,27 @@
+from django.shortcuts import render
+from django.urls import reverse_lazy
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView
+from django.contrib.auth.mixins import LoginRequiredMixin
+from .models import Training
+
+class TrainingListView(LoginRequiredMixin, ListView):
+    model = Training
+    template_name = 'trainings/training_list.html'
+    context_object_name = 'trainings'
+
+class TrainingCreateView(LoginRequiredMixin, CreateView):
+    model = Training
+    template_name = 'trainings/training_form.html'
+    fields = ['title', 'description', 'date', 'duration', 'assigned_user']
+    success_url = reverse_lazy('training_list')
+
+class TrainingUpdateView(LoginRequiredMixin, UpdateView):
+    model = Training
+    template_name = 'trainings/training_form.html'
+    fields = ['title', 'description', 'date', 'duration', 'assigned_user']
+    success_url = reverse_lazy('training_list')
+
+class TrainingDeleteView(LoginRequiredMixin, DeleteView):
+    model = Training
+    template_name = 'trainings/training_confirm_delete.html'
+    success_url = reverse_lazy('training_list')

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Entrenamientos - FitApp Pro{% endblock %}
+
+{% block content %}
+<div class="header-flex">
+    <h2>Módulo de Entrenamientos</h2>
+    <a href="{% url 'training_create' %}" class="btn">Nuevo Entrenamiento</a>
+</div>
+
+<div class="glass-card">
+    <table>
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Fecha</th>
+                <th>Duración</th>
+                <th>Asignado a</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in trainings %}
+            <tr>
+                <td><strong>{{ t.title }}</strong></td>
+                <td>{{ t.date|date:"d M Y" }}</td>
+                <td>{{ t.duration }} min</td>
+                <td>{{ t.assigned_user.username }}</td>
+                <td>
+                    <a href="{% url 'training_update' t.pk %}" class="btn" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; margin-right: 0.5rem;">Editar</a>
+                    <a href="{% url 'training_delete' t.pk %}" class="btn btn-danger" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Eliminar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center;">No hay entrenamientos registrados aún.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

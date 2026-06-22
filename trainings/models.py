@@ -1,0 +1,12 @@
+from django.db import models
+from django.contrib.auth.models import User
+
+class Training(models.Model):
+    title = models.CharField(max_length=200, verbose_name="Título")
+    description = models.TextField(verbose_name="Descripción")
+    date = models.DateField(verbose_name="Fecha")
+    duration = models.IntegerField(verbose_name="Duración (minutos)")
+    assigned_user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='trainings', verbose_name="Usuario Asignado")
+
+    def __str__(self):
+        return f"{self.title} - {self.assigned_user.username}"
