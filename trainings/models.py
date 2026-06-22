@@ -12,5 +12,8 @@ class Training(models.Model):
     duration = models.IntegerField(verbose_name="Duración (minutos)")
     assigned_user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='trainings', verbose_name="Usuario Asignado")
 
+    class Meta:
+        verbose_name_plural = 'Trainings'
+
     def __str__(self):
         return f"{self.title} - {self.assigned_user.username}"
