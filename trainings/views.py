@@ -9,6 +9,7 @@ class TrainingListView(LoginRequiredMixin, ListView):
     template_name = 'trainings/training_list.html'
     context_object_name = 'trainings'
     ordering = ['-date']
+    paginate_by = 10
 
 class TrainingCreateView(LoginRequiredMixin, CreateView):
     model = Training
