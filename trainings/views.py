@@ -5,6 +5,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from .models import Training
 
 class TrainingListView(LoginRequiredMixin, ListView):
+    """Vista para listar los entrenamientos disponibles."""
     model = Training
     template_name = 'trainings/training_list.html'
     context_object_name = 'trainings'
