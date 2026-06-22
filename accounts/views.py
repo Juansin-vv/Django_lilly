@@ -6,6 +6,7 @@ from django.contrib.auth.models import User
 from django.contrib import messages
 
 def register_view(request):
+    """Vista para manejar el registro de nuevos usuarios."""
     if request.method == 'POST':
         form = UserCreationForm(request.POST)
         if form.is_valid():
