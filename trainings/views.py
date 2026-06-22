@@ -8,6 +8,7 @@ class TrainingListView(LoginRequiredMixin, ListView):
     model = Training
     template_name = 'trainings/training_list.html'
     context_object_name = 'trainings'
+    ordering = ['-date']
 
 class TrainingCreateView(LoginRequiredMixin, CreateView):
     model = Training
