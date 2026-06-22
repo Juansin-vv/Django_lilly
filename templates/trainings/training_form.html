@@ -1,11 +1,12 @@
 {% extends 'base.html' %}
 
-{% block title %}Entrenamiento - FitApp Pro{% endblock %}
+{% block title %}Entrenamiento - Tone Trainer{% endblock %}
 
 {% block content %}
 <div class="header-flex">
     <h2>{% if object %}Editar Entrenamiento{% else %}Nuevo Entrenamiento{% endif %}</h2>
-    <a href="{% url 'training_list' %}" class="btn" style="background: rgba(255,255,255,0.1); color: var(--text-color);">Volver</a>
+    <a href="{% url 'training_list' %}" class="btn"
+        style="background: rgba(255,255,255,0.1); color: var(--text-color);">Volver</a>
 </div>
 
 <div style="max-width: 600px; margin: 0 auto;">

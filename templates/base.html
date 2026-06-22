@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}FitApp Pro{% endblock %}</title>
+    <title>{% block title %}Tone Trainer{% endblock %}</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
         :root {
             --primary: #f97316;
             --primary-hover: #ea580c;
@@ -15,6 +17,7 @@
             --glass-bg: rgba(20, 20, 20, 0.8);
             --glass-border: rgba(255, 255, 255, 0.1);
         }
+
         body {
             margin: 0;
             font-family: 'Inter', system-ui, sans-serif;
@@ -25,6 +28,7 @@
             flex-direction: column;
             background-image: radial-gradient(circle at top right, #2a1100, #000000);
         }
+
         nav {
             background: var(--glass-bg);
             backdrop-filter: blur(10px);
@@ -34,6 +38,7 @@
             justify-content: space-between;
             align-items: center;
         }
+
         nav a {
             color: var(--text-color);
             text-decoration: none;
@@ -41,9 +46,11 @@
             font-weight: 500;
             transition: color 0.3s;
         }
+
         nav a:hover {
             color: var(--accent-green);
         }
+
         .container {
             flex: 1;
             padding: 2rem;
@@ -52,19 +59,29 @@
             width: 100%;
             box-sizing: border-box;
         }
+
         .glass-card {
             background: var(--glass-bg);
             backdrop-filter: blur(16px);
             border: 1px solid var(--glass-border);
             border-radius: 1rem;
             padding: 2rem;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
             animation: fadeIn 0.5s ease-out;
         }
+
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
+
         .btn {
             background: var(--primary);
             color: white;
@@ -77,66 +94,85 @@
             text-decoration: none;
             display: inline-block;
         }
+
         .btn:hover {
             background: var(--primary-hover);
             transform: translateY(-2px);
         }
+
         .btn-danger {
             background: #ef4444;
         }
+
         .btn-danger:hover {
             background: #dc2626;
         }
+
         .form-group {
             margin-bottom: 1.5rem;
         }
+
         label {
             display: block;
             margin-bottom: 0.5rem;
             font-weight: 500;
         }
-        input, textarea, select {
+
+        input,
+        textarea,
+        select {
             width: 100%;
             padding: 0.75rem;
             border-radius: 0.5rem;
             border: 1px solid var(--glass-border);
-            background: rgba(255,255,255,0.05);
+            background: rgba(255, 255, 255, 0.05);
             color: white;
             box-sizing: border-box;
             transition: border-color 0.3s;
             font-family: inherit;
         }
-        input:focus, textarea:focus, select:focus {
+
+        input:focus,
+        textarea:focus,
+        select:focus {
             outline: none;
             border-color: var(--primary);
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 1rem;
         }
-        th, td {
+
+        th,
+        td {
             padding: 1rem;
             text-align: left;
             border-bottom: 1px solid var(--glass-border);
         }
+
         th {
             font-weight: 600;
             color: var(--primary);
         }
+
         tr:hover {
-            background: rgba(255,255,255,0.02);
+            background: rgba(255, 255, 255, 0.02);
         }
+
         .header-flex {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 2rem;
         }
+
         .helptext {
             font-size: 0.8rem;
             color: #94a3b8;
         }
+
         .errorlist {
             color: #ef4444;
             list-style: none;
@@ -146,26 +182,30 @@
     </style>
     <style>
         /* Custom styles */
-        body { font-family: Arial, sans-serif; }
+        body {
+            font-family: Arial, sans-serif;
+        }
     </style>
 </head>
+
 <body>
     <nav>
         <div class="logo">
-            <a href="{% url 'dashboard' %}" style="font-size: 1.5rem; font-weight: bold; color: var(--primary);">FitApp Pro</a>
+            <a href="{% url 'dashboard' %}" style="font-size: 1.5rem; font-weight: bold; color: var(--primary);">FitApp
+                Pro</a>
         </div>
         <div class="links">
             {% if user.is_authenticated %}
-                <a href="{% url 'dashboard' %}">Dashboard</a>
-                <a href="{% url 'training_list' %}">Entrenamientos</a>
-                <span style="margin-right: 1.5rem; color: #94a3b8;">Hola, {{ user.username }}</span>
-                <form action="{% url 'logout' %}" method="post" style="display: inline;">
-                    {% csrf_token %}
-                    <button type="submit" class="btn" style="padding: 0.5rem 1rem;">Salir</button>
-                </form>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'training_list' %}">Entrenamientos</a>
+            <span style="margin-right: 1.5rem; color: #94a3b8;">Hola, {{ user.username }}</span>
+            <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn" style="padding: 0.5rem 1rem;">Salir</button>
+            </form>
             {% else %}
-                <a href="{% url 'login' %}">Ingresar</a>
-                <a href="{% url 'register' %}" class="btn" style="padding: 0.5rem 1rem;">Registrarse</a>
+            <a href="{% url 'login' %}">Ingresar</a>
+            <a href="{% url 'register' %}" class="btn" style="padding: 0.5rem 1rem;">Registrarse</a>
             {% endif %}
         </div>
     </nav>
@@ -176,4 +216,5 @@
         <p>&copy; 2026 DjangoLilly Project</p>
     </footer>
 </body>
+
 </html>
