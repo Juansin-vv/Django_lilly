@@ -2,6 +2,8 @@ from django.db import models
 from django.contrib.auth.models import User
 
 class Training(models.Model):
+    STATUS_CHOICES = (('P', 'Pendiente'), ('C', 'Completado'))
+    status = models.CharField(max_length=1, choices=STATUS_CHOICES, default='P')
     created_at = models.DateTimeField(auto_now_add=True, null=True)
     updated_at = models.DateTimeField(auto_now=True, null=True)
     title = models.CharField(max_length=200, verbose_name="Título")
