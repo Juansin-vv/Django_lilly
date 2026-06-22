@@ -11,6 +11,7 @@ def register_view(request):
         if form.is_valid():
             user = form.save()
             login(request, user)
+            messages.success(request, '¡Registro exitoso! Bienvenido.')
             return redirect('dashboard')
     else:
         form = UserCreationForm()
