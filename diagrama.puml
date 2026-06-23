@@ -1,0 +1,32 @@
+@startuml
+skinparam style strictuml
+
+class User {
+    +username: CharField
+    +email: EmailField
+    +password: CharField
+    +first_name: CharField
+    +last_name: CharField
+}
+
+class UserProfile {
+    +user: OneToOneField
+    +bio: TextField
+    +role: CharField
+}
+
+class Training {
+    +status: CharField
+    +created_at: DateTimeField
+    +updated_at: DateTimeField
+    +title: CharField
+    +description: TextField
+    +date: DateField
+    +duration: IntegerField
+    +assigned_user: ForeignKey
+}
+
+User "1" -- "1" UserProfile : has
+User "1" -- "0..*" Training : assigned to >
+
+@enduml

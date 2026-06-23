@@ -5,7 +5,9 @@
 {% block content %}
 <div class="header-flex">
     <h2>Módulo de Entrenamientos</h2>
+    {% if is_admin %}
     <a href="{% url 'training_create' %}" class="btn">Nuevo Entrenamiento</a>
+    {% endif %}
 </div>
 
 <div class="glass-card">
@@ -16,7 +18,7 @@
                 <th>Fecha</th>
                 <th>Duración</th>
                 <th>Asignado a</th>
-                <th>Acciones</th>
+                {% if is_admin %}<th>Acciones</th>{% endif %}
             </tr>
         </thead>
         <tbody>
@@ -26,12 +28,14 @@
                 <td>{{ t.date|date:"d M Y" }}</td>
                 <td>{{ t.duration }} min</td>
                 <td>{{ t.assigned_user.username }}</td>
+                {% if is_admin %}
                 <td>
                     <a href="{% url 'training_update' t.pk %}" class="btn"
                         style="padding: 0.4rem 0.8rem; font-size: 0.85rem; margin-right: 0.5rem;">Editar</a>
                     <a href="{% url 'training_delete' t.pk %}" class="btn btn-danger"
                         style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Eliminar</a>
                 </td>
+                {% endif %}
             </tr>
             {% empty %}
             <tr>
@@ -40,5 +44,24 @@
             {% endfor %}
         </tbody>
     </table>
+
+    {% if is_paginated %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+        <span style="color: #94a3b8; font-size: 0.9rem;">
+            Página <strong>{{ page_obj.number }}</strong> de <strong>{{ page_obj.paginator.num_pages }}</strong> (Total: {{ page_obj.paginator.count }} entrenamientos)
+        </span>
+        <div style="display: flex; gap: 0.5rem;">
+            {% if page_obj.has_previous %}
+                <a href="?page=1" class="btn" style="padding: 0.5rem 1rem; font-size: 0.85rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); color: var(--text-color);">« Primera</a>
+                <a href="?page={{ page_obj.previous_page_number }}" class="btn" style="padding: 0.5rem 1rem; font-size: 0.85rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); color: var(--text-color);">Anterior</a>
+            {% endif %}
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}" class="btn" style="padding: 0.5rem 1rem; font-size: 0.85rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); color: var(--text-color);">Siguiente</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}" class="btn" style="padding: 0.5rem 1rem; font-size: 0.85rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); color: var(--text-color);">Última »</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
 </div>
 {% endblock %}

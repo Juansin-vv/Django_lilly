@@ -1,0 +1,44 @@
+@startuml
+left to right direction
+skinparam BackgroundColor #ffffff
+skinparam ActorBorderColor #cbd5e1
+skinparam ActorBackgroundColor #f8fafc
+skinparam UseCaseBorderColor #cbd5e1
+skinparam UseCaseBackgroundColor #f8fafc
+skinparam UseCaseFontName "Inter"
+
+actor "Usuario Anónimo" as Anon
+actor "Usuario Estándar" as User
+actor "Administrador" as Admin
+
+User <|-- Admin
+
+rectangle "Tone Trainer System" {
+    usecase "Registrarse en la App" as UC_Reg
+    usecase "Iniciar Sesión" as UC_Login
+    usecase "Cerrar Sesión" as UC_Logout
+    usecase "Visualizar Panel (Dashboard)" as UC_Dash
+    usecase "Listar Entrenamientos" as UC_ListTrain
+    usecase "Crear Entrenamiento" as UC_CreateTrain
+    usecase "Editar Entrenamiento" as UC_EditTrain
+    usecase "Eliminar Entrenamiento" as UC_DeleteTrain
+    usecase "Crear Usuario con Rol" as UC_CreateUser
+}
+
+Anon --> UC_Reg
+Anon --> UC_Login
+
+User --> UC_Logout
+User --> UC_Dash
+User --> UC_ListTrain
+
+Admin --> UC_CreateTrain
+Admin --> UC_EditTrain
+Admin --> UC_DeleteTrain
+Admin --> UC_CreateUser
+
+note right of UC_Reg
+  Requiere Correo Obligatorio
+  y validaciones Regex
+end note
+@enduml

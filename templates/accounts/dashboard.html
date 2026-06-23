@@ -5,6 +5,9 @@
 {% block content %}
 <div class="header-flex">
     <h2>Dashboard de Usuarios</h2>
+    {% if is_admin %}
+    <a href="{% url 'admin_create_user' %}" class="btn">Crear Usuario</a>
+    {% endif %}
 </div>
 
 <div class="glass-card">
@@ -15,6 +18,10 @@
             <tr>
                 <th>ID</th>
                 <th>Usuario</th>
+                {% if is_admin %}
+                <th>Correo electrónico</th>
+                {% endif %}
+                <th>Rol</th>
                 <th>Fecha de Registro</th>
                 <th>Último Acceso</th>
             </tr>
@@ -24,15 +31,45 @@
             <tr>
                 <td>#{{ u.id }}</td>
                 <td><strong>{{ u.username }}</strong></td>
+                {% if is_admin %}
+                <td>{{ u.email|default:"Sin correo" }}</td>
+                {% endif %}
+                <td>
+                    {% if u.userprofile.role == 'admin' %}
+                    <span style="color: var(--primary); font-weight: 600;">Administrador</span>
+                    {% else %}
+                    <span style="color: #94a3b8;">Usuario Estándar</span>
+                    {% endif %}
+                </td>
                 <td>{{ u.date_joined|date:"d M Y, H:i" }}</td>
                 <td>{{ u.last_login|date:"d M Y, H:i"|default:"Nunca" }}</td>
             </tr>
             {% empty %}
             <tr>
-                <td colspan="4" style="text-align: center;">No hay usuarios registrados.</td>
+                <td colspan="{% if is_admin %}6{% else %}5{% endif %}" style="text-align: center;">No hay usuarios registrados.</td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
+
+    {% if is_paginated %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+        <span style="color: #94a3b8; font-size: 0.9rem;">
+            Página <strong>{{ page_obj.number }}</strong> de <strong>{{ page_obj.paginator.num_pages }}</strong> (Total: {{ page_obj.paginator.count }} usuarios)
+        </span>
+        <div style="display: flex; gap: 0.5rem;">
+            {% if page_obj.has_previous %}
+                <a href="?page=1" class="btn" style="padding: 0.5rem 1rem; font-size: 0.85rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); color: var(--text-color);">« Primera</a>
+                <a href="?page={{ page_obj.previous_page_number }}" class="btn" style="padding: 0.5rem 1rem; font-size: 0.85rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); color: var(--text-color);">Anterior</a>
+            {% endif %}
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}" class="btn" style="padding: 0.5rem 1rem; font-size: 0.85rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); color: var(--text-color);">Siguiente</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}" class="btn" style="padding: 0.5rem 1rem; font-size: 0.85rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); color: var(--text-color);">Última »</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
 </div>
 {% endblock %}
+

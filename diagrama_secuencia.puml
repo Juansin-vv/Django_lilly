@@ -1,0 +1,67 @@
+@startuml
+skinparam style strictuml
+skinparam BackgroundColor #ffffff
+skinparam ParticipantBorderColor #cbd5e1
+skinparam ParticipantBackgroundColor #f8fafc
+skinparam ParticipantFontName "Inter"
+
+actor "Administrador / Usuario" as User
+participant "Navegador (Frontend SPA)" as SPA
+participant "Django URL Router" as Router
+participant "AdminRoleRequiredMixin" as Mixin
+participant "TrainingCreateView" as View
+database "Base de Datos (SQLite)" as DB
+
+User -> SPA : Clic en "Nuevo Entrenamiento"
+activate SPA
+
+SPA -> Router : Petición Asíncrona GET /trainings/create/ (Fetch)
+activate Router
+
+Router -> Mixin : dispatch(request)
+activate Mixin
+note over Mixin : Verifica autenticación\ny rol 'admin'
+
+alt Usuario tiene rol 'admin'
+    Mixin -> View : Procesa vista
+    activate View
+    View --> SPA : Retorna HTML del Formulario
+    deactivate View
+else Usuario es Estándar (Sin Permisos)
+    Mixin --> SPA : Redirecciona a /trainings/ con Alerta de Error
+end
+deactivate Mixin
+deactivate Router
+
+SPA -> User : Renderiza el formulario dinámicamente en #spa-content
+deactivate SPA
+
+User -> SPA : Completa formulario y da clic en "Guardar"
+activate SPA
+
+SPA -> SPA : Validaciones locales (JS / HTML5)
+note over SPA : Evita popups nativos y muestra\nalertas personalizadas si hay errores
+
+SPA -> Router : POST /trainings/create/ (Datos del Formulario)
+activate Router
+
+Router -> Mixin : dispatch(request)
+activate Mixin
+
+Mixin -> View : form_valid(form)
+activate View
+
+View -> DB : INSERT INTO trainings (...)
+activate DB
+DB --> View : Confirmación de guardado
+deactivate DB
+
+View --> SPA : Redirección con Success Message (Message Framework)
+deactivate View
+deactivate Mixin
+deactivate Router
+
+SPA -> User : Muestra lista actualizada con alerta de éxito "Creado exitosamente"
+deactivate SPA
+
+@enduml

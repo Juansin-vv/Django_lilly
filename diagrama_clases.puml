@@ -1,0 +1,42 @@
+@startuml
+skinparam style strictuml
+skinparam BackgroundColor #ffffff
+skinparam ClassBackgroundColor #f8fafc
+skinparam ClassBorderColor #cbd5e1
+skinparam ClassFontName "Inter"
+skinparam ClassAttributeFontName "Courier"
+
+class User {
+    + id: int
+    + username: CharField
+    + email: EmailField
+    + password: CharField
+    + is_staff: Boolean
+    + is_superuser: Boolean
+    + date_joined: DateTimeField
+    + last_login: DateTimeField
+}
+
+class UserProfile {
+    + id: int
+    + user: OneToOneField
+    + bio: TextField
+    + role: CharField [admin, user]
+}
+
+class Training {
+    + id: int
+    + title: CharField
+    + description: TextField
+    + status: CharField [P, C]
+    + date: DateField
+    + duration: IntegerField
+    + assigned_user: ForeignKey
+    + created_at: DateTimeField
+    + updated_at: DateTimeField
+    + __str__(): string
+}
+
+User "1" *-- "1" UserProfile : "extiende (1 a 1)"
+User "1" o-- "0..*" Training : "tiene asignados (1 a muchos)"
+@enduml

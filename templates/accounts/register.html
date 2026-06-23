@@ -6,7 +6,7 @@
 <div style="max-width: 500px; margin: 2rem auto;">
     <div class="glass-card">
         <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary);">Crear Cuenta</h2>
-        <form method="post">
+        <form method="post" id="register-form" novalidate>
             {% csrf_token %}
             {% for field in form %}
             <div class="form-group">
@@ -31,4 +31,62 @@
         </p>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('register-form');
+    if(form) {
+        form.addEventListener('submit', function(e) {
+            // Limpiar alertas previas creadas por JS
+            const oldAlerts = document.querySelectorAll('.js-alert');
+            oldAlerts.forEach(alert => alert.remove());
+
+            const emailInput = form.querySelector('input[type="email"]');
+            const usernameInput = form.querySelector('input[name="username"]');
+
+            let errors = [];
+
+            if (usernameInput && usernameInput.value.trim() === '') {
+                errors.push('⚠️ Por favor, ingresa un nombre de usuario.');
+            }
+
+            if (emailInput) {
+                const emailValue = emailInput.value.trim();
+                if (emailValue === '') {
+                    errors.push('⚠️ Por favor, ingresa un correo electrónico.');
+                } else if (!emailValue.includes('@')) {
+                    errors.push('⚠️ El correo electrónico debe incluir el signo "@". La dirección "' + emailValue + '" no lo incluye.');
+                } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+                    errors.push('⚠️ Por favor, ingresa un formato de correo electrónico válido (ej: usuario@dominio.com).');
+                }
+            }
+
+            if (errors.length > 0) {
+                e.preventDefault();
+                
+                // Buscar el contenedor donde inyectar la alerta (el container principal está antes del form)
+                const container = document.querySelector('.container');
+                errors.forEach(err => {
+                    const alertDiv = document.createElement('div');
+                    alertDiv.className = 'alert alert-danger alert-dismissible fade show glass-card js-alert';
+                    alertDiv.role = 'alert';
+                    alertDiv.style.marginBottom = '1.5rem';
+                    alertDiv.style.borderLeft = '5px solid #ef4444';
+                    alertDiv.style.color = 'var(--text-color)';
+                    alertDiv.innerHTML = `
+                        ${err}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="filter: invert(1);"></button>
+                    `;
+                    // Insertar al inicio del container
+                    container.insertBefore(alertDiv, container.firstChild);
+                });
+                
+                // Hacer scroll hacia arriba para ver los mensajes
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return false;
+            }
+        });
+    }
+});
+</script>
 {% endblock %}
