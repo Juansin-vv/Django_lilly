@@ -1,153 +1,188 @@
 @startuml diagrama_estructura
-title Estructura del Proyecto — Tone Trainer
+title Arquitectura MVT — Tone Trainer (Juansin-vv)
 
-skinparam backgroundColor #1e293b
+skinparam backgroundColor #0f172a
 skinparam defaultFontColor #e2e8f0
 skinparam defaultFontName Arial
 skinparam defaultFontSize 11
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 80
 
 skinparam package {
-    BackgroundColor #0f172a
+    BackgroundColor #1e293b
     BorderColor #3b82f6
     FontColor #93c5fd
     FontStyle bold
+    FontSize 13
 }
 
 skinparam component {
-    BackgroundColor #1e293b
-    BorderColor #64748b
+    BackgroundColor #0f172a
+    BorderColor #475569
     FontColor #cbd5e1
+    FontSize 10
 }
 
 skinparam note {
-    BackgroundColor #0f172a
+    BackgroundColor #1e293b
     BorderColor #a78bfa
     FontColor #ddd6fe
+    FontSize 9
 }
 
 skinparam arrow {
-    Color #64748b
+    Color #94a3b8
+    FontColor #94a3b8
+    FontSize 9
 }
 
-' ── RAÍZ ──────────────────────────────────────────────
-package "📁 djangolilly/ (Raíz del Proyecto)" as ROOT {
+' ══════════════════════════════════════════════
+'  CAPA MODELO
+' ══════════════════════════════════════════════
+package "🗄️  MODELO — Capa de Datos" as MODELO #1e3a5f {
 
-    [manage.py] as manage << Punto de entrada >>
-    [db.sqlite3] as db << Base de datos >>
-    [seed.py] as seed << Datos de prueba >>
-    [README.md] as readme << Documentación >>
-
-    ' ── CORE ──────────────────────────────────────────
-    package "⚙️ core/ — Configuración Global" as CORE {
-        [settings.py] as settings << Config. general >>
-        [urls.py] as coreurls << Enrutador raíz >>
-        [wsgi.py] as wsgi << Despliegue WSGI >>
-        [asgi.py] as asgi << Despliegue ASGI >>
+    package "accounts/models.py" as ACCMOD {
+        [UserProfile\n─────────────\nuser (FK → User 1:1)\nrole: CharField\n  ROLE_ADMIN = 'admin'\n  ROLE_USER  = 'user'] as UserProfile
+        [Señal Observer\n─────────────\n@receiver(post_save)\ncrea UserProfile\nautomáticamente] as Signal
     }
 
-    ' ── ACCOUNTS ──────────────────────────────────────
-    package "👤 accounts/ — Usuarios y RBAC" as ACCOUNTS {
-        [models.py\nUserProfile · Observer] as accmodels << Modelo >>
-        [views.py\nlogin · register · dashboard] as accviews << Vista >>
-        [forms.py\nValidación de email] as accforms << Formulario >>
-        [mixins.py\nAdminRoleRequiredMixin] as mixins << Decorator >>
-        [urls.py] as accurls << Rutas >>
-        [admin.py] as accadmin << Panel /admin/ >>
+    package "trainings/models.py" as TRMOD {
+        [Training\n─────────────\ntitle: CharField\n  + RegexValidator ← Capa 3\ndescription: TextField\nduration: IntegerField\nstatus: CharField\n  choices=STATUS_CHOICES\ncreated_at: DateField\nupdated_at: DateField\nuser: FK(User, CASCADE)] as Training
     }
 
-    ' ── TRAININGS ─────────────────────────────────────
-    package "🏋️ trainings/ — CRUD de Entrenamientos" as TRAININGS {
-        [models.py\nTraining · RegexValidator] as trmodels << Modelo >>
-        [views.py\nList · Create · Update · Delete] as trviews << Vista >>
-        [urls.py] as trurls << Rutas >>
-        [admin.py] as tradmin << Panel /admin/ >>
-    }
+    database "db.sqlite3\nSQLite" as DB #0f172a
 
-    ' ── TEMPLATES ─────────────────────────────────────
-    package "🎨 templates/ — Capa de Presentación" as TEMPLATES {
-        [base.html\nNavbar · SPA JS · Tema · Alertas] as base << Template maestro >>
-
-        package "accounts/" as TACC {
-            [login.html] as tlogin
-            [register.html\n+ Validación JS (Capa 2)] as tregister
-            [dashboard.html] as tdash
-            [admin_create_user.html] as tadmin
-        }
-
-        package "trainings/" as TTR {
-            [training_list.html\nPaginación 10/página] as tlist
-            [training_form.html\n+ HTML5 attrs (Capa 1)] as tform
-            [training_confirm_delete.html] as tdelete
-        }
-    }
-
-    ' ── STATIC ────────────────────────────────────────
-    package "📦 static/ — Archivos Locales (sin CDN)" as STATIC {
-        [css/bootstrap.min.css] as bscss << Bootstrap 5 CSS >>
-        [js/bootstrap.bundle.min.js] as bsjs << Bootstrap 5 JS >>
-    }
-
-    ' ── BITÁCORAS ─────────────────────────────────────
-    package "📒 bitacoras/ — Documentación del Proceso" as BITACORAS {
-        [bitacora_2025_04_21.md\nSesión 1: Inicio del proyecto] as b1
-        [bitacora_2026_05_05.md\nSesión 2: Modelos y migraciones] as b2
-        [bitacora_2026_05_12.md\nSesión 3: Vistas y URLs] as b3
-        [bitacora_2026_05_19.md\nSesión 4: Templates] as b4
-        [bitacora_2026_05_26.md\nSesión 5: RBAC y mixins] as b5
-        [bitacora_2026_06_02.md\nSesión 6: Navegación SPA] as b6
-        [bitacora_2026_06_09.md\nSesión 7: Seguridad 4 capas] as b7
-        [bitacora_2026_06_16.md\nSesión 8: Cierre final] as b8
-    }
-
-    ' ── DIAGRAMAS UML ─────────────────────────────────
-    package "🔷 Diagramas UML (PlantUML)" as UML {
-        [diagrama_clases.puml] as uml1 << Clases >>
-        [diagrama_casos_uso.puml] as uml2 << Casos de Uso >>
-        [diagrama_secuencia.puml] as uml3 << Secuencia SPA >>
-        [diagrama_estructura.puml] as uml4 << Estructura >>
-    }
+    UserProfile --> DB : "ORM"
+    Training --> DB : "ORM"
+    Signal ..> UserProfile : "crea"
 }
 
-' ── RELACIONES ────────────────────────────────────────
-manage --> CORE : "usa"
-manage --> ACCOUNTS : "gestiona"
-manage --> TRAININGS : "gestiona"
+' ══════════════════════════════════════════════
+'  CAPA VISTA
+' ══════════════════════════════════════════════
+package "⚙️  VISTA — Capa de Lógica y Control" as VISTA #1e3a2f {
 
-coreurls --> accurls : "include()"
-coreurls --> trurls : "include()"
+    package "accounts/views.py" as ACCVIEW {
+        [login_view\n@login_required] as login_v
+        [logout_view\n@login_required] as logout_v
+        [register_view] as register_v
+        [dashboard_view\n@login_required] as dashboard_v
+    }
 
-accviews --> accmodels : "ORM"
-accviews --> accforms : "valida"
-accviews --> mixins : "hereda"
-trviews --> trmodels : "ORM"
+    package "trainings/views.py" as TRVIEW {
+        [TrainingListView\nLoginRequiredMixin\npaginate_by = 10] as ListView
+        [TrainingCreateView\nAdminRoleRequiredMixin\nSuccessMessageMixin] as CreateView
+        [TrainingUpdateView\nAdminRoleRequiredMixin\nSuccessMessageMixin] as UpdateView
+        [TrainingDeleteView\nAdminRoleRequiredMixin\nSuccessMessageMixin] as DeleteView
+    }
 
-accviews --> TACC : "renderiza"
-trviews --> TTR : "renderiza"
-TACC --> base : "extends"
-TTR --> base : "extends"
-base --> STATIC : "{% load static %}"
+    package "accounts/mixins.py" as MIXINS {
+        [AdminRoleRequiredMixin\n─────────────\ndef dispatch():\n  verifica role == admin\n  redirige si no es admin\n\nPatrón: DECORATOR] as AdminMixin
+    }
 
-accmodels --> db : "SQLite"
-trmodels --> db : "SQLite"
+    package "accounts/forms.py" as FORMS {
+        [CustomUserCreationForm\n─────────────\nemail: requerido\nemail: único en BD] as Form
+    }
 
-note bottom of mixins
-  Patrón Decorator:
-  AdminRoleRequiredMixin
-  verifica role == 'admin'
-  antes de ejecutar la vista
+    AdminMixin --> CreateView : "protege"
+    AdminMixin --> UpdateView : "protege"
+    AdminMixin --> DeleteView : "protege"
+    register_v --> Form : "usa"
+    dashboard_v --> UserProfile : "consulta"
+    ListView --> Training : "querySet"
+    CreateView --> Training : "create()"
+    UpdateView --> Training : "save()"
+    DeleteView --> Training : "delete()"
+}
+
+' ══════════════════════════════════════════════
+'  CAPA TEMPLATE
+' ══════════════════════════════════════════════
+package "🎨  TEMPLATE — Capa de Presentación" as TEMPLATE #3b1e5f {
+
+    package "templates/base.html\n(Template Maestro)" as BASE {
+        [Navbar + Menú\nSistema de Alertas\n(django.contrib.messages)] as Navbar
+        [SPA JavaScript\n─────────────\nfetch() → #spa-content\nhistory.pushState()\npopstate listener] as SPA
+        [Tema Claro/Oscuro\n─────────────\ntoggleTheme()\nlocalStorage persist] as Theme
+    }
+
+    package "templates/accounts/\n(hereda base.html)" as TACC {
+        [login.html] as tlogin
+        [register.html\n+ Validación JS ← Capa 2\n+ HTML5 attrs ← Capa 1\n  novalidate] as tregister
+        [dashboard.html\nPanel admin/usuario] as tdash
+        [admin_create_user.html\nSolo rol admin] as tadmincreate
+    }
+
+    package "templates/trainings/\n(hereda base.html)" as TTR {
+        [training_list.html\nPaginación 10/página\nBotones condicionales\n{% if role == admin %}] as tlist
+        [training_form.html\n+ minlength ← Capa 1\n+ required ← Capa 1\nCrear / Editar] as tform
+        [training_confirm_delete.html\nConfirmación segura\nPOST requerido] as tdelete
+    }
+
+    package "static/ (Sin CDN)" as STATIC {
+        [css/bootstrap.min.css\nBootstrap 5 Local] as bscss
+        [js/bootstrap.bundle.min.js\nBootstrap 5 JS Local] as bsjs
+    }
+
+    TACC --> BASE : "{% extends %}"
+    TTR --> BASE : "{% extends %}"
+    BASE --> STATIC : "{% load static %}"
+}
+
+' ══════════════════════════════════════════════
+'  FLUJO PRINCIPAL MVT
+' ══════════════════════════════════════════════
+ACCVIEW --> TACC : "render()"
+TRVIEW --> TTR : "render()"
+
+ACCMOD <-- ACCVIEW : "ORM queries"
+TRMOD <-- TRVIEW : "ORM queries"
+
+' ══════════════════════════════════════════════
+'  NOTAS EXPLICATIVAS
+' ══════════════════════════════════════════════
+note right of Signal
+  Patrón OBSERVER:
+  User.post_save dispara
+  la creación automática
+  de UserProfile
 end note
 
-note bottom of accmodels
-  Patrón Observer:
-  @receiver(post_save, sender=User)
-  crea UserProfile automáticamente
+note right of Training
+  Seguridad CAPA 3:
+  RegexValidator valida que
+  el título empiece con
+  carácter alfanumérico
+
+  Seguridad CAPA 4:
+  FK CASCADE + choices
+  garantizan integridad en BD
 end note
 
-note bottom of trmodels
-  Seguridad Capa 3:
-  RegexValidator en campo title
-  Seguridad Capa 4:
-  on_delete=CASCADE + choices
+note right of AdminMixin
+  Patrón DECORATOR:
+  Añade control de acceso
+  sin modificar las vistas.
+  Solo admins pueden
+  Create / Update / Delete
+end note
+
+note right of SPA
+  Single Page Application:
+  Sin recargas completas.
+  Solo se reemplaza
+  el nodo #spa-content
+end note
+
+note bottom of tregister
+  Seguridad CAPA 1: HTML5
+  type=email, minlength=3
+
+  Seguridad CAPA 2: JS
+  Valida @ en correo
+  Inyecta alertas CSS
+  (novalidate activo)
 end note
 
 @enduml
