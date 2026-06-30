@@ -1,0 +1,153 @@
+@startuml diagrama_estructura
+title Estructura del Proyecto — Tone Trainer
+
+skinparam backgroundColor #1e293b
+skinparam defaultFontColor #e2e8f0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+skinparam package {
+    BackgroundColor #0f172a
+    BorderColor #3b82f6
+    FontColor #93c5fd
+    FontStyle bold
+}
+
+skinparam component {
+    BackgroundColor #1e293b
+    BorderColor #64748b
+    FontColor #cbd5e1
+}
+
+skinparam note {
+    BackgroundColor #0f172a
+    BorderColor #a78bfa
+    FontColor #ddd6fe
+}
+
+skinparam arrow {
+    Color #64748b
+}
+
+' ── RAÍZ ──────────────────────────────────────────────
+package "📁 djangolilly/ (Raíz del Proyecto)" as ROOT {
+
+    [manage.py] as manage << Punto de entrada >>
+    [db.sqlite3] as db << Base de datos >>
+    [seed.py] as seed << Datos de prueba >>
+    [README.md] as readme << Documentación >>
+
+    ' ── CORE ──────────────────────────────────────────
+    package "⚙️ core/ — Configuración Global" as CORE {
+        [settings.py] as settings << Config. general >>
+        [urls.py] as coreurls << Enrutador raíz >>
+        [wsgi.py] as wsgi << Despliegue WSGI >>
+        [asgi.py] as asgi << Despliegue ASGI >>
+    }
+
+    ' ── ACCOUNTS ──────────────────────────────────────
+    package "👤 accounts/ — Usuarios y RBAC" as ACCOUNTS {
+        [models.py\nUserProfile · Observer] as accmodels << Modelo >>
+        [views.py\nlogin · register · dashboard] as accviews << Vista >>
+        [forms.py\nValidación de email] as accforms << Formulario >>
+        [mixins.py\nAdminRoleRequiredMixin] as mixins << Decorator >>
+        [urls.py] as accurls << Rutas >>
+        [admin.py] as accadmin << Panel /admin/ >>
+    }
+
+    ' ── TRAININGS ─────────────────────────────────────
+    package "🏋️ trainings/ — CRUD de Entrenamientos" as TRAININGS {
+        [models.py\nTraining · RegexValidator] as trmodels << Modelo >>
+        [views.py\nList · Create · Update · Delete] as trviews << Vista >>
+        [urls.py] as trurls << Rutas >>
+        [admin.py] as tradmin << Panel /admin/ >>
+    }
+
+    ' ── TEMPLATES ─────────────────────────────────────
+    package "🎨 templates/ — Capa de Presentación" as TEMPLATES {
+        [base.html\nNavbar · SPA JS · Tema · Alertas] as base << Template maestro >>
+
+        package "accounts/" as TACC {
+            [login.html] as tlogin
+            [register.html\n+ Validación JS (Capa 2)] as tregister
+            [dashboard.html] as tdash
+            [admin_create_user.html] as tadmin
+        }
+
+        package "trainings/" as TTR {
+            [training_list.html\nPaginación 10/página] as tlist
+            [training_form.html\n+ HTML5 attrs (Capa 1)] as tform
+            [training_confirm_delete.html] as tdelete
+        }
+    }
+
+    ' ── STATIC ────────────────────────────────────────
+    package "📦 static/ — Archivos Locales (sin CDN)" as STATIC {
+        [css/bootstrap.min.css] as bscss << Bootstrap 5 CSS >>
+        [js/bootstrap.bundle.min.js] as bsjs << Bootstrap 5 JS >>
+    }
+
+    ' ── BITÁCORAS ─────────────────────────────────────
+    package "📒 bitacoras/ — Documentación del Proceso" as BITACORAS {
+        [bitacora_2025_04_21.md\nSesión 1: Inicio del proyecto] as b1
+        [bitacora_2026_05_05.md\nSesión 2: Modelos y migraciones] as b2
+        [bitacora_2026_05_12.md\nSesión 3: Vistas y URLs] as b3
+        [bitacora_2026_05_19.md\nSesión 4: Templates] as b4
+        [bitacora_2026_05_26.md\nSesión 5: RBAC y mixins] as b5
+        [bitacora_2026_06_02.md\nSesión 6: Navegación SPA] as b6
+        [bitacora_2026_06_09.md\nSesión 7: Seguridad 4 capas] as b7
+        [bitacora_2026_06_16.md\nSesión 8: Cierre final] as b8
+    }
+
+    ' ── DIAGRAMAS UML ─────────────────────────────────
+    package "🔷 Diagramas UML (PlantUML)" as UML {
+        [diagrama_clases.puml] as uml1 << Clases >>
+        [diagrama_casos_uso.puml] as uml2 << Casos de Uso >>
+        [diagrama_secuencia.puml] as uml3 << Secuencia SPA >>
+        [diagrama_estructura.puml] as uml4 << Estructura >>
+    }
+}
+
+' ── RELACIONES ────────────────────────────────────────
+manage --> CORE : "usa"
+manage --> ACCOUNTS : "gestiona"
+manage --> TRAININGS : "gestiona"
+
+coreurls --> accurls : "include()"
+coreurls --> trurls : "include()"
+
+accviews --> accmodels : "ORM"
+accviews --> accforms : "valida"
+accviews --> mixins : "hereda"
+trviews --> trmodels : "ORM"
+
+accviews --> TACC : "renderiza"
+trviews --> TTR : "renderiza"
+TACC --> base : "extends"
+TTR --> base : "extends"
+base --> STATIC : "{% load static %}"
+
+accmodels --> db : "SQLite"
+trmodels --> db : "SQLite"
+
+note bottom of mixins
+  Patrón Decorator:
+  AdminRoleRequiredMixin
+  verifica role == 'admin'
+  antes de ejecutar la vista
+end note
+
+note bottom of accmodels
+  Patrón Observer:
+  @receiver(post_save, sender=User)
+  crea UserProfile automáticamente
+end note
+
+note bottom of trmodels
+  Seguridad Capa 3:
+  RegexValidator en campo title
+  Seguridad Capa 4:
+  on_delete=CASCADE + choices
+end note
+
+@enduml

@@ -1,4 +1,5 @@
 # 🎯 Tone Trainer — DjangoLilly Project
+**Autor:** [Juansin-vv](https://github.com/Juansin-vv) · **Repositorio:** [Juansin-vv/Django_lilly](https://github.com/Juansin-vv/Django_lilly)
 
 ¡Bienvenido al repositorio oficial del proyecto **Tone Trainer**! Esta es una aplicación web robusta, modular y responsiva desarrollada con el framework web **Django 6.0**, diseñada específicamente para la administración, control y asignación dinámica de entrenamientos de entrenamiento a usuarios.
 
@@ -69,8 +70,9 @@ Este desarrollo documenta e implementa 4 patrones de diseño fundamentales:
 
 ## 📊 Modelado del Sistema y Diagramas UML
 
-Los diagramas UML del proyecto se encuentran en el directorio raíz en formato PlantUML:
+Los diagramas UML del proyecto se encuentran en el directorio raíz en formato PlantUML. Para visualizarlos, pega el contenido de cada archivo en [https://www.plantuml.com/plantuml/uml/](https://www.plantuml.com/plantuml/uml/):
 
+*   **`diagrama_estructura.puml`** *(nuevo)*: Diagrama de componentes que muestra la estructura completa del proyecto: todas las apps, archivos, sus roles en la arquitectura MVT y las relaciones entre capas.
 *   **`diagrama_clases.puml`**: Representa el diagrama de clases del dominio, mostrando los campos de los modelos `User`, `UserProfile`, `Training` y sus multiplicidades (1 a 1 y 1 a muchos).
 *   **`diagrama_casos_uso.puml`**: Muestra las interacciones y permisos de los actores (Usuario Anónimo, Usuario Estándar y Administrador) con el software.
 *   **`diagrama_secuencia.puml`**: Ilustra el ciclo de vida de una petición HTTP/Fetch asíncrona a través del router, el mixin de seguridad, la vista de control y la base de datos.
@@ -83,8 +85,8 @@ Sigue estos pasos para levantar la aplicación en tu entorno de desarrollo local
 
 ### 1. Clonar el repositorio y acceder
 ```bash
-git clone <url-del-repositorio>
-cd djangolilly
+git clone https://github.com/Juansin-vv/Django_lilly.git
+cd Django_lilly
 ```
 
 ### 2. Configurar el Entorno Virtual
